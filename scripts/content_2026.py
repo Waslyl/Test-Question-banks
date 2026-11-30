@@ -148,3 +148,145 @@ SOLUTIONS = {
 TAGS = {"stabilite": "Isotopes et stabilité", "modes": "Modes de désintégration", "energie": "Énergie de liaison",
         "activite": "Activité et demi-vie", "structure": "Structure de l'atome",
         "rutherford": "Diffusion de Rutherford", "spectres": "Spectres atomiques", "bohr": "Modèle de Bohr"}
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Version mise à jour des exports 2026 : chaque question Paper 2 est donnée en entier (pages originales et
+# toutes les sous-parties). Solutions des parties d'un autre chapitre, et consigne de chaque partie.
+#
+# Vérifications :
+#   26M.2.HL.TZ2.6         v = √(2 × 1.6e-19 × 1200 / 1.67e-27) = 4.8e5 m s⁻¹ (0.16 % de c) ;
+#                          R = mv / qB = 1.67e-27 × 4.8e5 / (1.6e-19 × 0.14) = 3.6e-2 m ;
+#                          d = 1 / 520 000 m = 1.92e-6 m ; sin θ₁ = 2 × 656.478e-9 / 1.92e-6 = 0.683 -> θ₁ = 43.1°
+#   26M.2.HL.TZ1.9(d)      I ∝ R² : I divisé par 25² = 625, ω multiplié par 625 : 625 / 5.0 s = 125 tours par seconde ;
+#                          E = L² / 2I -> E = 625 E₀
+#   26M.2.HL.TZ3.9(a)      v∞ = √(1400² − 1200²) = 721 m s⁻¹ ; g = (1100² − 1050²) / (2 × 2.15e4) = 2.5 N kg⁻¹
+#   26M.2.HL.TZ3.9(b)(i)   √(2 × 6.67e-11 × 8.0e31 / 1.15e5) = 3.05e8 m s⁻¹
+# ---------------------------------------------------------------------------------------------------------
+SOLUTIONS.update({
+    "26M.2.HL.TZ2.6(a)": ms(
+        "qV = ½mv<sup>2</sup> ✓",
+        "v = √(2 × 1.6 × 10<sup>−19</sup> × 1200 / 1.67 × 10<sup>−27</sup>) = 4.8 × 10<sup>5</sup> «m s<sup>−1</sup>» ✓"),
+    "26M.2.HL.TZ2.6(b)": ms(
+        "v is very small compared with c «about 0.2 % of c», so γ ≈ 1 ✓"),
+    "26M.2.HL.TZ2.6(c)": ms(
+        "qvB = mv<sup>2</sup>/R so R = mv / qB ✓",
+        "R = 1.67 × 10<sup>−27</sup> × 4.8 × 10<sup>5</sup> / (1.6 × 10<sup>−19</sup> × 0.14) = 3.6 × 10<sup>−2</sup> «m» ✓"),
+    "26M.2.HL.TZ2.6(e)": ms(
+        "d = 1 / 5200 cm = 1.92 × 10<sup>−6</sup> «m» and d sin θ = 2λ ✓",
+        "sin θ<sub>1</sub> = 2 × 656.478 × 10<sup>−9</sup> / 1.92 × 10<sup>−6</sup> = 0.683, θ<sub>1</sub> = 43.1° ✓"),
+    "26M.2.HL.TZ1.9(a)(i)": ms(
+        "a red giant has a much larger radius ✓",
+        "a lower surface temperature and a greater luminosity than the Sun ✓"),
+    "26M.2.HL.TZ1.9(a)(ii)": ms(
+        "a red giant is a later stage: it has left the main sequence «hydrogen in the core used up», while the Sun is "
+        "still on the main sequence ✓"),
+    "26M.2.HL.TZ1.9(b)(ii)": ms(
+        "curve with V<sub>e</sub> positive everywhere ✓",
+        "decreasing as 1/r, approaching zero for large r without touching the axis ✓"),
+    "26M.2.HL.TZ1.9(b)(iii)": ms(
+        "the «negative of the» electric field strength ✓"),
+    "26M.2.HL.TZ1.9(c)(i)": ms(
+        "very high temperature «about 10<sup>8</sup> K» and very high density / pressure ✓"),
+    "26M.2.HL.TZ1.9(d)(i)": ms(
+        "angular momentum is conserved: Iω = constant ✓",
+        "I ∝ R<sup>2</sup>, so I is divided by 25<sup>2</sup> = 625 and ω is multiplied by 625 ✓",
+        "f = 625 / 5.0 = 125 «revolutions per second» ≈ 100 ✓"),
+    "26M.2.HL.TZ1.9(d)(ii)": ms(
+        "E<sub>k</sub> = L<sup>2</sup> / 2I with L constant ✓",
+        "I is divided by 625, so E<sub>k</sub> = 625 E<sub>0</sub> ✓"),
+    "26M.2.HL.TZ1.9(d)(iii)": ms(
+        "gravitational potential energy is transferred to rotational kinetic energy ✓",
+        "gravitational potential energy is transferred to internal / thermal energy «the temperature increases» "
+        "<em>OR</em> emitted as radiation ✓"),
+    "26M.2.HL.TZ3.9(a)(i)": ms(
+        "the minimum launch speed for an object to reach an infinite distance from the planet «with no further "
+        "propulsion» ✓"),
+    "26M.2.HL.TZ3.9(a)(ii)": ms(
+        "energy conservation: ½v<sup>2</sup> − GM/R = ½v<sub>∞</sub><sup>2</sup>, and ½v<sub>esc</sub><sup>2</sup> = GM/R ✓",
+        "v<sub>∞</sub><sup>2</sup> = 1400<sup>2</sup> − 1200<sup>2</sup> ✓",
+        "v<sub>∞</sub> = 7.2 × 10<sup>2</sup> «m s<sup>−1</sup>» ✓"),
+    "26M.2.HL.TZ3.9(a)(iii)": ms(
+        "loss of kinetic energy per kg = gain of potential energy: ½(1100<sup>2</sup> − 1050<sup>2</sup>) = g × 2.15 × 10<sup>4</sup> ✓",
+        "g = 2.5 «N kg<sup>−1</sup>» ✓"),
+    "26M.2.HL.TZ3.9(b)(i)": ms(
+        "v = √(2GM/R) with M = 40 × 2.0 × 10<sup>30</sup> = 8.0 × 10<sup>31</sup> «kg» ✓",
+        "v = √(2 × 6.67 × 10<sup>−11</sup> × 8.0 × 10<sup>31</sup> / 1.15 × 10<sup>5</sup>) = 3.05 × 10<sup>8</sup> «m s<sup>−1</sup>» ✓"),
+    "26M.2.HL.TZ3.9(b)(ii)": ms(
+        "the escape speed is about the speed of light, so nothing, not even light, can escape ✓",
+        "the body is a black hole «its radius is about the Schwarzschild radius» ✓"),
+    "26M.2.HL.TZ3.9(c)(i)": ms("helium ✓"),
+    "26M.2.HL.TZ3.9(c)(ii)": ms(
+        "the outward radiation / gas pressure produced by fusion ✓",
+        "balances the inward gravitational pressure «hydrostatic equilibrium» ✓"),
+    "26M.2.HL.TZ3.9(d)(ii)": ms(
+        "oxygen nuclei have a large charge «+8e each», so the electrostatic repulsion is very large ✓",
+        "a very high core temperature / kinetic energy is needed, which only the strong gravitational compression of very "
+        "massive stars produces ✓"),
+    "26M.2.HL.TZ3.9(d)(iv)": ms(
+        "it becomes a red supergiant «fusing heavier elements up to iron» ✓",
+        "it explodes as a supernova and leaves a black hole «possibly a neutron star» ✓"),
+})
+
+STATEMENTS = {
+    # 26M.2.HL.TZ2.6
+    "26M.2.HL.TZ2.6(a)": "Show that the velocity v of the proton is about 5 × 10<sup>5</sup> m s<sup>−1</sup>.",
+    "26M.2.HL.TZ2.6(b)": "Explain why relativistic effects are negligible.",
+    "26M.2.HL.TZ2.6(c)": "Calculate R.",
+    "26M.2.HL.TZ2.6(d)": "Explain how this accounts for the existence of isotopes.",
+    "26M.2.HL.TZ2.6(e)": "Determine θ<sub>1</sub>.",
+    # 26M.2.HL.TZ2.7
+    "26M.2.HL.TZ2.7(a)": "Identify the type of decay.",
+    "26M.2.HL.TZ2.7(b)": "Explain why the energy spectrum of this type of decay led scientists to postulate the existence "
+                         "of the neutrino.",
+    "26M.2.HL.TZ2.7(c)": "Determine, in years, the age of the rock.",
+    "26M.2.HL.TZ2.7(d)(i)": "A feature of this graph justifies the prediction of the short range of the strong nuclear "
+                            "force. Identify this feature.",
+    "26M.2.HL.TZ2.7(d)(ii)": "The nuclear mass of <sup>87</sup><sub>37</sub>Rb is 86.89 u. Calculate, in MeV, the binding "
+                             "energy per nucleon of Rb-87.",
+    # 26M.2.HL.TZ1.9
+    "26M.2.HL.TZ1.9(a)(i)": "Outline the differences between a red giant star and the Sun, with reference to their "
+                            "physical properties.",
+    "26M.2.HL.TZ1.9(a)(ii)": "Outline the differences between a red giant star and the Sun, with reference to their "
+                             "evolutionary stage.",
+    "26M.2.HL.TZ1.9(b)(i)": "Calculate the energy released in the reaction.",
+    "26M.2.HL.TZ1.9(b)(ii)": "Sketch a graph to show how the electric potential V<sub>e</sub>, due to a Be-8 nucleus, "
+                             "varies with distance r from the nucleus. Assume that the nucleus is a point particle.",
+    "26M.2.HL.TZ1.9(b)(iii)": "State the quantity represented by the gradient of the graph.",
+    "26M.2.HL.TZ1.9(b)(iv)": "Estimate, in MeV, the minimum combined initial kinetic energy of the particles necessary for "
+                             "the fusion reaction to take place.",
+    "26M.2.HL.TZ1.9(c)(i)": "State the conditions in the centre of a star necessary for the fusion reaction to take place.",
+    "26M.2.HL.TZ1.9(c)(ii)": "Suggest, with reference to the nuclear half-life of Be-8, why these conditions must be met.",
+    "26M.2.HL.TZ1.9(d)(i)": "Show that the collapsed neutron star rotates at a rate of about 100 revolutions per second. "
+                            "Assume that no external torque acts on the star during the collapse.",
+    "26M.2.HL.TZ1.9(d)(ii)": "Determine, in terms of E<sub>0</sub>, the final rotational kinetic energy of the neutron star.",
+    "26M.2.HL.TZ1.9(d)(iii)": "Identify two energy changes that take place during the collapse of the star.",
+    # 26M.2.HL.TZ3.9
+    "26M.2.HL.TZ3.9(a)(i)": "State what is meant by escape speed.",
+    "26M.2.HL.TZ3.9(a)(ii)": "Determine the speed of the projectile at a very large distance from the planet.",
+    "26M.2.HL.TZ3.9(a)(iii)": "The speed of the projectile decreases from 1.10 × 10<sup>3</sup> m s<sup>−1</sup> at P to "
+                              "1.05 × 10<sup>3</sup> m s<sup>−1</sup> at Q. The distance PQ is 2.15 × 10<sup>4</sup> m. "
+                              "Determine the average gravitational field strength between P and Q.",
+    "26M.2.HL.TZ3.9(b)(i)": "A celestial body has a mass of 40 solar masses (solar mass 2.0 × 10<sup>30</sup> kg) and a "
+                            "radius of 1.15 × 10<sup>5</sup> m. Show that the escape speed at its surface is about "
+                            "3 × 10<sup>8</sup> m s<sup>−1</sup>.",
+    "26M.2.HL.TZ3.9(b)(ii)": "Outline the significance of the result in (b)(i).",
+    "26M.2.HL.TZ3.9(c)(i)": "State the main element produced in fusion reactions in main sequence stars.",
+    "26M.2.HL.TZ3.9(c)(ii)": "Describe how main sequence stars maintain equilibrium.",
+    "26M.2.HL.TZ3.9(d)(i)": "Atomic masses: <sup>16</sup><sub>8</sub>O = 15.9949 u; <sup>28</sup><sub>14</sub>Si = 27.9769 u; "
+                            "<sup>4</sup><sub>2</sub>He = 4.0026 u. Calculate, in MeV, the energy released in this reaction.",
+    "26M.2.HL.TZ3.9(d)(ii)": "Explain why this reaction can only happen in very massive stars.",
+    "26M.2.HL.TZ3.9(d)(iii)": "Suggest why nuclear fusion reactions will not produce any elements heavier than iron.",
+    "26M.2.HL.TZ3.9(d)(iv)": "Outline the likely evolution of λ Cephei.",
+    # 26M.2.HL.TZ3.7
+    "26M.2.HL.TZ3.7(a)": "Calculate the proton number of the nucleus.",
+    "26M.2.HL.TZ3.7(b)(i)": "The nucleon number of the nucleus is 58. Show that d ≈ 3.5R where R is the radius of the nucleus.",
+    "26M.2.HL.TZ3.7(b)(ii)": "State and explain whether d will change when the nucleus is replaced by one of its isotopes.",
+    "26M.2.HL.TZ3.7(c)(i)": "Suggest why deviations from Rutherford scattering are expected as the kinetic energy of the "
+                            "alpha particle increases.",
+    "26M.2.HL.TZ3.7(c)(ii)": "Deviations will appear when d ≈ R. Estimate the initial kinetic energy of the alpha particle "
+                             "for which this happens.",
+    # 26M.2.HL.TZ1.3
+    "26M.2.HL.TZ1.3(a)": "Explain, with reference to energy levels, the formation of the absorption spectrum of a gas.",
+    "26M.2.HL.TZ1.3(b)": "Calculate, in eV, the energy difference E<sub>2</sub> − E<sub>1</sub>.",
+}

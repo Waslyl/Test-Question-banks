@@ -245,7 +245,8 @@ Les exports `questions_E3_2024.json` et `questions_E1_2024.json` viennent des su
 - les méthodes des 13 QCM sont rédigées dans `scripts/content_2024.py`, et leur réponse est vérifiée avec la réponse officielle ;
 - la version mise à jour de ces exports donne chaque question Paper 2 en entier : pages originales (avec les cadres de réponse) et toutes les sous-parties, avec leur chapitre. La page affiche les pages originales, puis chaque partie avec sa consigne (`STATEMENTS`) et sa solution. Les parties d'un autre chapitre (E.5, ancien programme : particules, principe d'incertitude) sont gardées, avec leur étiquette ; seules celles du chapitre de la page comptent comme parties E.1 ou E.3 ;
 - les solutions des 23 parties de Paper 2 sont rédigées par W4ss Academy, avec les calculs de vérification en tête du fichier ; elles sont signalées comme non officielles sur la page ;
-- pour les exports sans question entière (2025, 2026), un contexte ou une figure déjà donnés dans une partie précédente ne sont pas répétés.
+- les versions mises à jour des exports 2025 et 2026 donnent aussi chaque question en entier : 19 questions Paper 2 sur les deux pages, dont beaucoup ont des parties d'autres chapitres (E.5, B.1, B.2, C.2, C.5, D.1, D.2, A.4, A.5). Les consignes de toutes les parties sont dans `STATEMENTS` de `content_2025.py` et `content_2026.py`, et les 51 parties d'un autre chapitre ont aussi une solution W4ss ;
+- pour un export sans question entière, un contexte ou une figure déjà donnés dans une partie précédente ne sont pas répétés.
 
 Les exports `questions_E3_2025.json` et `questions_E1_2025.json` viennent des sujets HL de mai 2025 (TZ1, TZ2, TZ3) et de novembre 2025 (TZ1, TZ3), les premiers du nouveau programme. Ils sont importés par le même script, avec le contenu de `scripts/content_2025.py` :
 

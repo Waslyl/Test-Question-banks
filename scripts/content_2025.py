@@ -202,3 +202,213 @@ SOLUTIONS = {
 TAGS = {"stabilite": "Isotopes et stabilité", "modes": "Modes de désintégration", "energie": "Énergie de liaison",
         "activite": "Activité et demi-vie", "structure": "Structure de l'atome",
         "rutherford": "Diffusion de Rutherford", "spectres": "Spectres atomiques", "bohr": "Modèle de Bohr"}
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Version mise à jour des exports 2025 : chaque question Paper 2 est donnée en entier (pages originales et
+# toutes les sous-parties). Solutions des parties d'un autre chapitre, et consigne de chaque partie.
+#
+# Vérifications :
+#   25N.2.HL.TZ1.6(b)(ii)  λ = h / (mv) = 6.63e-34 / (9.11e-31 × 580) = 1.25e-6 m
+#   25M.2.HL.TZ1.8(b)      0.70 × 1360 / 4 = 238 W m⁻² ; εσT⁴ = 0.90 × 5.67e-8 × 288⁴ = 351 W m⁻² ; 351 − 238 = 113
+#   25M.2.HL.TZ1.8(c)      1360 × 4π (1.5e11)² = 3.8e26 W
+#   25M.2.HL.TZ2.7(c)(i)   1.5e29 kg / (4 × 1.67e-27 kg) × 4.3e-12 J = 9.7e43 J ; / 3.8e26 W = 2.5e17 s = 8.0e9 ans
+#   25M.2.HL.TZ2.7(d)      2.9e-3 / 5800 = 5.0e-7 m
+#   25M.2.HL.TZ2.7(e)(ii)  Δλ/λ = 0.0044 / 656.2797 = 6.7e-6 ; v = 2.0e3 m s⁻¹ ; T = 2π × 7.0e8 / 2.0e3 = 2.2e6 s = 25 jours
+#   25M.2.HL.TZ3.4(b)      graphe 1 : λ = 0.68 m (6 crêtes de 0.2 à 3.6 m) ; graphe 2 : T = 2.0 ms ; v = 340 m s⁻¹
+#   25M.2.HL.TZ3.4(c)(ii)  440 (340 + v) = 540 (340 − v) -> v = 34 000 / 980 = 35 m s⁻¹ vers A (440 Hz)
+#   25N.2.HL.TZ1.7(b)      d = (1 / 0.74) × 3.086e16 = 4.2e16 m ; L = 0.9² × (5200/5800)⁴ = 0.52 L☉ ;
+#                          b / b☉ = 0.52 × (1.5e11 / 4.2e16)² = 6.8e-12
+#   25N.2.HL.TZ1.7(c)      λ = 2.9e-3 / 5200 = 5.6e-7 m ; E = hc/λ = 3.6e-19 J (2.2 eV) ; v = c × 7e-5 = 21 km s⁻¹
+# ---------------------------------------------------------------------------------------------------------
+SOLUTIONS.update({
+    "25N.2.HL.TZ1.6(b)(ii)": ms(
+        "λ = h / mv = 6.63 × 10<sup>−34</sup> / (9.11 × 10<sup>−31</sup> × 580) = 1.3 × 10<sup>−6</sup> «m» ✓"),
+    "25M.2.HL.TZ1.8(a)": ms(
+        "the power per unit area of solar radiation arriving at the mean Earth–Sun distance, on a surface perpendicular "
+        "to the rays, above the atmosphere «≈ 1.36 kW m<sup>−2</sup>» ✓"),
+    "25M.2.HL.TZ1.8(b)(i)": ms(
+        "the surface emits infrared radiation whose frequency matches a natural frequency of vibration of the "
+        "greenhouse gas molecules, which absorb it «resonance» ✓",
+        "the molecules re-emit infrared radiation in all directions, so some of it goes back towards the surface ✓"),
+    "25M.2.HL.TZ1.8(b)(ii)": ms(
+        "intensity averaged over the whole surface = S / 4 «area 4πR<sup>2</sup>, cross-section πR<sup>2</sup>» ✓",
+        "absorbed = (1 − 0.30) × 1360 / 4 = 238 ≈ 240 «W m<sup>−2</sup>» ✓"),
+    "25M.2.HL.TZ1.8(b)(iii)": ms(
+        "intensity emitted by the surface = εσT<sup>4</sup> = 0.90 × 5.67 × 10<sup>−8</sup> × 288<sup>4</sup> = 351 «W m<sup>−2</sup>» ✓",
+        "in equilibrium, emitted = absorbed from the Sun + re-radiated by the atmosphere ✓",
+        "re-radiated = 351 − 240 ≈ 110 «W m<sup>−2</sup>» ✓"),
+    "25M.2.HL.TZ1.8(c)": ms(
+        "the solar constant is the power per unit area at distance d, so P = S × 4πd<sup>2</sup> ✓",
+        "P = 1360 × 4π × (1.5 × 10<sup>11</sup>)<sup>2</sup> = 3.8 × 10<sup>26</sup> ≈ 4 × 10<sup>26</sup> «W» ✓"),
+    "25M.2.HL.TZ1.8(d)(ii)": ms(
+        "fusion releases energy that keeps the core hot, producing an outward radiation / gas pressure ✓",
+        "which balances the inward gravitational pull «hydrostatic equilibrium», so the radius stays constant ✓"),
+    "25M.2.HL.TZ1.8(e)(i)": ms("red supergiant ✓"),
+    "25M.2.HL.TZ1.8(e)(ii)": ms(
+        "the Sun fuses hydrogen into helium in its core ✓",
+        "Antares has used up the hydrogen in its core; it fuses helium «and heavier elements: carbon, oxygen…» in its core ✓",
+        "with hydrogen still fusing in a shell around the core, at much higher temperatures ✓"),
+    "25M.2.HL.TZ2.7(a)(i)": ms(
+        "the high core temperature «1.5 × 10<sup>7</sup> K» gives the nuclei enough kinetic energy ✓",
+        "to overcome the electrostatic repulsion between protons «and come within range of the strong force» ✓",
+        "the high core density makes collisions between nuclei frequent enough ✓"),
+    "25M.2.HL.TZ2.7(a)(ii)": ms(
+        "the outward pressure «radiation and gas» produced by the energy of fusion ✓",
+        "balances the inward gravitational force ✓"),
+    "25M.2.HL.TZ2.7(c)(i)": ms(
+        "mass of hydrogen converted = 0.10 × 1.5 × 10<sup>30</sup> = 1.5 × 10<sup>29</sup> «kg»; number of cycles = "
+        "1.5 × 10<sup>29</sup> / (4 × 1.67 × 10<sup>−27</sup>) = 2.2 × 10<sup>55</sup> ✓",
+        "energy = 2.2 × 10<sup>55</sup> × 4.3 × 10<sup>−12</sup> = 9.7 × 10<sup>43</sup> «J» ✓",
+        "t = 9.7 × 10<sup>43</sup> / 3.8 × 10<sup>26</sup> = 2.5 × 10<sup>17</sup> «s» ≈ 8 × 10<sup>9</sup> years ✓"),
+    "25M.2.HL.TZ2.7(c)(ii)": ms(
+        "the luminosity stays constant at its current value «OR all the energy comes from these reactions» ✓"),
+    "25M.2.HL.TZ2.7(d)": ms(
+        "λ<sub>max</sub> = 2.9 × 10<sup>−3</sup> / T ✓",
+        "= 2.9 × 10<sup>−3</sup> / 5800 = 5.0 × 10<sup>−7</sup> «m» ✓"),
+    "25M.2.HL.TZ2.7(e)(ii)": ms(
+        "Δλ / λ = (656.2797 − 656.2753) / 656.2797 = 6.7 × 10<sup>−6</sup> so v = 6.7 × 10<sup>−6</sup> × 3.0 × 10<sup>8</sup> "
+        "= 2.0 × 10<sup>3</sup> «m s<sup>−1</sup>» ✓",
+        "T = 2πR / v = 2π × 7.0 × 10<sup>8</sup> / 2.0 × 10<sup>3</sup> ✓",
+        "T = 2.2 × 10<sup>6</sup> «s» ≈ 25 days ✓"),
+    "25M.2.HL.TZ3.4(a)": ms(
+        "sound is longitudinal, light is transverse ✓",
+        "sound needs a medium, light can travel in a vacuum <em>OR</em> sound is much slower «340 m s<sup>−1</sup> vs "
+        "3 × 10<sup>8</sup> m s<sup>−1</sup>» <em>OR</em> sound is mechanical, light is electromagnetic ✓"),
+    "25M.2.HL.TZ3.4(b)(i)": ms(
+        "wavelength = 0.68 «m» «from graph 1; accept 0.66 to 0.70» ✓",
+        "period = 2.0 × 10<sup>−3</sup> «s» «from graph 2» ✓"),
+    "25M.2.HL.TZ3.4(b)(ii)": ms("v = λ / T = 0.68 / 2.0 × 10<sup>−3</sup> = 340 «m s<sup>−1</sup>» ✓"),
+    "25M.2.HL.TZ3.4(c)(i)": ms(
+        "the observed frequency / wavelength differs from the emitted one ✓",
+        "when the source and the observer move relative to each other «wavefronts are closer together ahead of a "
+        "moving source» ✓"),
+    "25M.2.HL.TZ3.4(c)(ii)": ms(
+        "moving observer: towards A, f<sub>A</sub>′ = 440 (340 + v)/340; away from B, f<sub>B</sub>′ = 540 (340 − v)/340; "
+        "so 440 (340 + v) = 540 (340 − v) ✓",
+        "v = 100 × 340 / 980 = 35 «m s<sup>−1</sup>» «towards source A» ✓"),
+    "25N.2.HL.TZ1.7(a)(i)": ms(
+        "the outward radiation / gas pressure balances the inward gravitational pressure «hydrostatic equilibrium» ✓"),
+    "25N.2.HL.TZ1.7(a)(ii)": ms(
+        "nuclei must come close enough for the strong force to act despite their electrostatic repulsion, so they need a "
+        "very high kinetic energy, i.e. a very high temperature ✓",
+        "a high density is needed for collisions to be frequent enough for fusion to be sustained ✓"),
+    "25N.2.HL.TZ1.7(a)(iii)": ms(
+        "where radiation cannot carry the energy outwards efficiently «large temperature gradient / opaque outer "
+        "layers of a cooler star» ✓",
+        "hot gas rises and cooler gas sinks, carrying the energy by convection ✓"),
+    "25N.2.HL.TZ1.7(b)(i)": ms(
+        "d = 1 / 0.74 = 1.35 «pc» = 1.35 × 3.09 × 10<sup>16</sup> = 4.2 × 10<sup>16</sup> «m» ✓"),
+    "25N.2.HL.TZ1.7(b)(ii)": ms(
+        "L ∝ R<sup>2</sup>T<sup>4</sup>: L<sub>A</sub> / L<sub>☉</sub> = 0.9<sup>2</sup> × (5200/5800)<sup>4</sup> = 0.52 ≈ ½ ✓"),
+    "25N.2.HL.TZ1.7(b)(iii)": ms(
+        "b = L / 4πd<sup>2</sup> ✓",
+        "Earth–Sun distance 1.5 × 10<sup>11</sup> m ✓",
+        "b<sub>A</sub> / b<sub>☉</sub> = 0.52 × (1.5 × 10<sup>11</sup> / 4.2 × 10<sup>16</sup>)<sup>2</sup> ≈ 7 × 10<sup>−12</sup> ✓"),
+    "25N.2.HL.TZ1.7(c)(i)": ms("λ = 2.9 × 10<sup>−3</sup> / 5200 = 5.6 × 10<sup>−7</sup> «m» ≈ 560 nm ✓"),
+    "25N.2.HL.TZ1.7(c)(ii)": ms(
+        "E = hc / λ ✓",
+        "= 6.63 × 10<sup>−34</sup> × 3.0 × 10<sup>8</sup> / 5.6 × 10<sup>−7</sup> = 3.6 × 10<sup>−19</sup> «J» «2.2 eV» ✓"),
+    "25N.2.HL.TZ1.7(c)(iii)": ms(
+        "Doppler effect: the wavelength is shorter, a blueshift ✓",
+        "so Star A is moving towards the Earth ✓"),
+    "25N.2.HL.TZ1.7(c)(iv)": ms(
+        "v = c Δλ / λ = 3.0 × 10<sup>5</sup> × 7 × 10<sup>−5</sup> ✓",
+        "v = 21 «km s<sup>−1</sup>» ✓"),
+})
+
+STATEMENTS = {
+    # 25N.2.HL.TZ1.6
+    "25N.2.HL.TZ1.6(a)(i)": "State the name of this force.",
+    "25N.2.HL.TZ1.6(a)(ii)": "State and explain one piece of evidence that suggests the presence of this force.",
+    "25N.2.HL.TZ1.6(b)(i)": "Write down the complete equation for this radioactive decay.",
+    "25N.2.HL.TZ1.6(b)(ii)": "In one decay, a negative beta particle is emitted at a speed of 580 m s<sup>−1</sup>. "
+                             "Calculate the de Broglie wavelength of the beta particle.",
+    "25N.2.HL.TZ1.6(c)(i)": "Show that the decay constant of potassium-40 is about 1.7 × 10<sup>−17</sup> s<sup>−1</sup>.",
+    "25N.2.HL.TZ1.6(c)(ii)": "The mass of one mole of potassium is 39.1 g mol<sup>−1</sup>. Determine the initial activity of "
+                             "the sample.",
+    "25N.2.HL.TZ1.6(c)(iii)": "Estimate the time taken for the potassium-40 to decrease to 98 % of the initial amount.",
+    # 25M.2.HL.TZ1.3
+    "25M.2.HL.TZ1.3(a)(i)": "Outline why this deviation from the model occurs.",
+    "25M.2.HL.TZ1.3(a)(ii)": "Outline how E<sub>0</sub> can be used to estimate the nuclear radius of gold.",
+    "25M.2.HL.TZ1.3(b)(i)": "Calculate, in s<sup>−1</sup>, the decay constant of Au-198.",
+    "25M.2.HL.TZ1.3(b)(ii)": "A sample contains 5.0 mg of pure Au-198. Determine the mass of Hg-198 present in the sample "
+                             "after one week.",
+    "25M.2.HL.TZ1.3(c)": "Explain how this observation provides evidence that nuclear energy levels are discrete.",
+    # 25M.2.HL.TZ3.5
+    "25M.2.HL.TZ3.5(a)(i)": "Identify the proton number of Rn.",
+    "25M.2.HL.TZ3.5(a)(ii)": "Show that the energy released in this decay is about 5 MeV.",
+    "25M.2.HL.TZ3.5(a)(iii)": "Show that about 98 % of the energy released is carried by the alpha particle.",
+    "25M.2.HL.TZ3.5(b)(i)": "Describe two observations of this experiment.",
+    "25M.2.HL.TZ3.5(b)(ii)": "Outline how the experiment was interpreted.",
+    "25M.2.HL.TZ3.5(b)(iii)": "In this experiment, <sup>197</sup><sub>79</sub>Au (gold) foil was used. Calculate the "
+                              "distance of closest approach for alpha particles of 4.8 MeV in head-on scattering.",
+    "25M.2.HL.TZ3.5(b)(iv)": "Calculate the ratio of the radius of a <sup>197</sup><sub>79</sub>Au nucleus to the radius of "
+                             "a <sup>27</sup><sub>13</sub>Al nucleus.",
+    # 25N.2.HL.TZ3.4
+    "25N.2.HL.TZ3.4(a)(i)": "State the background count rate.",
+    "25N.2.HL.TZ3.4(a)(ii)": "Estimate the half-life of <sup>204</sup><sub>83</sub>Bi.",
+    "25N.2.HL.TZ3.4(a)(iii)": "State and explain how the binding energy per nucleon of <sup>204</sup><sub>83</sub>Bi compares "
+                              "with that of <sup>204</sup><sub>82</sub>Pb.",
+    "25N.2.HL.TZ3.4(a)(iv)": "The distance between the sample and the detector is 20 cm. State why this would be an "
+                             "inappropriate distance for a sample that decayed by alpha decay.",
+    "25N.2.HL.TZ3.4(b)": "Nuclear masses: bismuth = 203.932254 u, lead = 203.928034 u. Calculate the energy released in "
+                         "the decay of one nucleus of bismuth-204.",
+    # 25M.2.HL.TZ1.8
+    "25M.2.HL.TZ1.8(a)": "State what is meant by the solar constant.",
+    "25M.2.HL.TZ1.8(b)(i)": "Outline the physical mechanism by which some of the radiation emitted by the surface is "
+                            "absorbed by greenhouse gases in the atmosphere and re-radiated towards the surface.",
+    "25M.2.HL.TZ1.8(b)(ii)": "Show that the average global intensity of radiation absorbed by the surface is about "
+                             "240 W m<sup>−2</sup>.",
+    "25M.2.HL.TZ1.8(b)(iii)": "Determine the average intensity re-radiated by the atmosphere towards the surface. Assume "
+                              "that the emissivity of the surface is 0.90.",
+    "25M.2.HL.TZ1.8(c)": "Show, with reference to the solar constant, that the total power radiated by the Sun is about "
+                         "4 × 10<sup>26</sup> W.",
+    "25M.2.HL.TZ1.8(d)(i)": "The mass of the helium nucleus is 4.001506 u. Calculate, in MeV, the energy released in the "
+                            "reaction.",
+    "25M.2.HL.TZ1.8(d)(ii)": "Outline the role of fusion reactions in maintaining a stable radius of the Sun.",
+    "25M.2.HL.TZ1.8(d)(iii)": "Outline how the presence of helium in the Sun can be confirmed empirically.",
+    "25M.2.HL.TZ1.8(e)(i)": "State the star type of Antares.",
+    "25M.2.HL.TZ1.8(e)(ii)": "Discuss how nuclear fusion processes in Antares are different from those in the Sun.",
+    # 25M.2.HL.TZ2.7
+    "25M.2.HL.TZ2.7(a)(i)": "State and explain which of the above features make nuclear fusion in the Sun possible.",
+    "25M.2.HL.TZ2.7(a)(ii)": "Outline how the Sun maintains its equilibrium state.",
+    "25M.2.HL.TZ2.7(b)": "The nuclear mass of <sup>1</sup><sub>1</sub>H is 1.007276 u and that of <sup>2</sup><sub>1</sub>H "
+                         "is 2.013550 u. Estimate the energy released in stage 1 of these reactions.",
+    "25M.2.HL.TZ2.7(c)(i)": "Show that the Sun will stay on the main sequence for about 8 × 10<sup>9</sup> years.",
+    "25M.2.HL.TZ2.7(c)(ii)": "State one assumption that was made in getting the answer to (c)(i).",
+    "25M.2.HL.TZ2.7(c)(iii)": "Estimate the total mass lost by the Sun in this time.",
+    "25M.2.HL.TZ2.7(d)": "The surface temperature of the Sun is 5800 K. Determine the peak wavelength in the Sun’s spectrum.",
+    "25M.2.HL.TZ2.7(e)(i)": "Explain this observation.",
+    "25M.2.HL.TZ2.7(e)(ii)": "Calculate the period of revolution of the Sun.",
+    # 25M.2.HL.TZ3.4
+    "25M.2.HL.TZ3.4(a)": "Identify two differences between sound waves in air and light waves.",
+    "25M.2.HL.TZ3.4(b)(i)": "State the wavelength and the period of the sound wave.",
+    "25M.2.HL.TZ3.4(b)(ii)": "Calculate the speed of the sound wave.",
+    "25M.2.HL.TZ3.4(c)(i)": "Explain the Doppler effect.",
+    "25M.2.HL.TZ3.4(c)(ii)": "A car is moving at constant velocity v between two sources of sound. The sources emit sound at "
+                             "440 Hz and at 540 Hz. The driver hears both sounds at the same frequency. The speed of sound "
+                             "is 340 m s<sup>−1</sup>. Determine v.",
+    "25M.2.HL.TZ3.4(c)(iii)": "The spectrum of light received from a galaxy shows a peak at a wavelength of 659.0 nm. The "
+                              "peak corresponds to an atomic transition in the hydrogen atom that emits a wavelength of "
+                              "656.1 nm when observed in a laboratory on Earth. Calculate the velocity of the galaxy with "
+                              "respect to Earth.",
+    # 25N.2.HL.TZ1.7
+    "25N.2.HL.TZ1.7(a)(i)": "State how physical stability is maintained in main sequence stars.",
+    "25N.2.HL.TZ1.7(a)(ii)": "Explain why nuclear fusion in the core of the star occurs when the temperature and density "
+                             "exceed threshold values.",
+    "25N.2.HL.TZ1.7(a)(iii)": "Outline why regions of convection form in Star A.",
+    "25N.2.HL.TZ1.7(b)(i)": "Calculate, in m, the distance to Star A from Earth.",
+    "25N.2.HL.TZ1.7(b)(ii)": "Show that the luminosity of Star A is about half that of the Sun.",
+    "25N.2.HL.TZ1.7(b)(iii)": "Deduce the apparent brightness of Star A compared to the apparent brightness of the Sun.",
+    "25N.2.HL.TZ1.7(c)(i)": "Show that the peak wavelength emitted from Star A is about 560 nm.",
+    "25N.2.HL.TZ1.7(c)(ii)": "Calculate the energy of a photon of light emitted at this peak wavelength.",
+    "25N.2.HL.TZ1.7(c)(iii)": "The peak wavelength of the radiation from Star A is measured by an observer on Earth. The "
+                              "observed wavelength is 0.007 % less than the value in (c)(i). Outline how this difference "
+                              "arises.",
+    "25N.2.HL.TZ1.7(c)(iv)": "Determine the speed, in km s<sup>−1</sup>, of Star A relative to Earth.",
+    "25N.2.HL.TZ1.7(d)": "Describe how the light from stars is studied to determine their composition.",
+    # 25N.2.HL.TZ3.1
+    "25N.2.HL.TZ3.1(a)": "State the number of transitions between these levels that result in the emission of photons.",
+    "25N.2.HL.TZ3.1(b)": "Calculate the largest photon wavelength for these transitions.",
+}
