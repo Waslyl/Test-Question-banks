@@ -136,7 +136,8 @@ Le script produit `data/paper1a.js` et `data/paper2.js`. Seules les questions de
 | B.1 Thermal energy transfers | `b1-paper1a.html` (37 QCM vérifiés sur 44 listés) | `b1-paper2.html` (20 questions) |
 | B.3 Gas laws | `b3-paper1a.html` (32 QCM) | `b3-paper2.html` (10 questions) |
 | B.4 Thermodynamics | `b4-paper1a.html` (10 QCM, avec méthodes) | `b4-paper2.html` (10 questions) |
-| E.3 Radioactive decay | `e3-paper1a.html` (40 QCM, 29 avec méthodes) | `e3-paper2.html` (14 questions) |
+| E.1 Structure of the atom | `e1-paper1a.html` (5 QCM de 2024, avec méthodes) | `e1-paper2.html` (1 question de 2024) |
+| E.3 Radioactive decay | `e3-paper1a.html` (48 QCM, dont 8 de 2024 ; 37 avec méthodes) | `e3-paper2.html` (17 questions, dont 3 de 2024) |
 
 Dans les pages Paper 2, chaque question est complète, avec toutes ses parties. Les parties du sous-thème sont mises en évidence et chaque partie a son propre markscheme.
 
@@ -235,6 +236,22 @@ Trois sujets de 30 minutes (Paper 1A + Paper 2, 20 points), avec seulement des Q
 python3 -I scripts/import_e3.py questions_E3_1.json
 python3 scripts/build_e3_exam.py
 node scripts/print_pdf.cjs exams/w4ss-e3-test-2.html exams/W4ss_Academy_Physics_E3_Test_2.pdf
+```
+
+## Sujets HL 2024 (E.1 et E.3)
+
+Les exports `questions_E3_2024.json` et `questions_E1_2024.json` viennent des sujets HL de mai 2024 (TZ1, TZ2) et de novembre 2024. Ils donnent l'énoncé complet, avec les figures en PNG, et la réponse officielle des QCM, mais pas le corrigé du Paper 2. `scripts/import_2024.py` ajoute ces questions à `data/e3.js` et crée `data/e1.js` :
+
+- les méthodes des 13 QCM sont rédigées dans `scripts/content_2024.py`, et leur réponse est vérifiée avec la réponse officielle ;
+- les solutions des 15 parties de Paper 2 sont rédigées par W4ss Academy, avec les calculs de vérification en tête du fichier ; elles sont signalées comme non officielles sur la page ;
+- un contexte ou une figure déjà donnés dans une partie précédente ne sont pas répétés.
+
+Relancer l'import 2024 après `import_e3.py`, car celui-ci réécrit `data/e3.js` :
+
+```bash
+python3 -I scripts/import_e3.py questions_E3_1.json
+python3 -I scripts/import_2024.py questions_E3_2024.json
+python3 -I scripts/import_2024.py questions_E1_2024.json
 ```
 
 ## Après chaque modification
