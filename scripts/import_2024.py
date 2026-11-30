@@ -2,7 +2,7 @@
 """Ajoute les questions des sujets HL 2024 à la page d'un sous-thème (data/<sous-thème>.js).
 
 Usage :
-    python3 -I scripts/import_2024.py questions_E3_2024.json     # à relancer après import_e3.py
+    python3 -I scripts/import_2024.py questions_E3_2024.json     # garde les questions de import_index.py
     python3 -I scripts/import_2024.py questions_E1_2024.json     # crée data/e1.js
 
 L'export donne l'énoncé complet (figures en PNG) et la réponse officielle des QCM, mais pas le corrigé des

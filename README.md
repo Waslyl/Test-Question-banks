@@ -136,7 +136,7 @@ Le script produit `data/paper1a.js` et `data/paper2.js`. Seules les questions de
 | B.1 Thermal energy transfers | `b1-paper1a.html` (37 QCM vérifiés sur 44 listés) | `b1-paper2.html` (20 questions) |
 | B.3 Gas laws | `b3-paper1a.html` (32 QCM) | `b3-paper2.html` (10 questions) |
 | B.4 Thermodynamics | `b4-paper1a.html` (10 QCM, avec méthodes) | `b4-paper2.html` (10 questions) |
-| E.1 Structure of the atom | `e1-paper1a.html` (5 QCM de 2024, avec méthodes) | `e1-paper2.html` (1 question de 2024) |
+| E.1 Structure of the atom | `e1-paper1a.html` (28 QCM, dont 5 de 2024 ; 15 avec méthodes) | `e1-paper2.html` (4 questions, dont 1 de 2024) |
 | E.3 Radioactive decay | `e3-paper1a.html` (48 QCM, dont 8 de 2024 ; 37 avec méthodes) | `e3-paper2.html` (17 questions, dont 3 de 2024) |
 
 Dans les pages Paper 2, chaque question est complète, avec toutes ses parties. Les parties du sous-thème sont mises en évidence et chaque partie a son propre markscheme.
@@ -218,7 +218,7 @@ node scripts/print_pdf.cjs exams/w4ss-b4-test-2.html exams/W4ss_Academy_Physics_
 
 ## E.3 Radioactive decay : pages et sujets W4ss
 
-L'export `questions_E3_1.json` liste les 86 entrées de E.3 (46 QCM et 40 parties de Paper 2), sans réponse ni markscheme. `scripts/import_e3.py` produit `data/e3.js` sur le même principe que B.4 :
+L'export `questions_E3_1.json` liste les 86 entrées de E.3 (46 QCM et 40 parties de Paper 2), sans réponse ni markscheme. `scripts/import_index.py` produit `data/e3.js` sur le même principe que B.4 (le contenu propre à E.3 est dans `scripts/e3_content.py`) :
 
 - **QCM.** 38 QCM sont retrouvés dans `data/paper1a.js`. Deux QCM complets de l'export, absents des données, ont une réponse calculée par W4ss Academy (19N.1A.SL.TZ0.19 et 20N.1A.SL.TZ0.24). Six QCM incomplets dans l'export sont écartés : leurs propositions ou leur figure manquent. Les 29 QCM sans figure ont une méthode en français (`scripts/e3_content.py`).
 - **Paper 2.** Les parties sont retrouvées par leur texte, car les libellés de `data/paper2.js` sont souvent faux (« i » pour « b(i) »). Quand plusieurs corrigés sont mélangés dans un même champ, `MS_BLOCKS` choisit le bon. Les corrigés répétés deux fois sont dédoublonnés.
@@ -233,7 +233,7 @@ Trois sujets de 30 minutes (Paper 1A + Paper 2, 20 points), avec seulement des Q
 | 3 | W4SS–PHY–E3–03 | 8 QCM | 19M.2.HL.TZ2.11 (c) (cuivre 64), EXE.2.SL.TZ0.18 (centrale nucléaire) | `..._E3_Test_3.pdf` + `_Markscheme_3` |
 
 ```bash
-python3 -I scripts/import_e3.py questions_E3_1.json
+python3 -I scripts/import_index.py questions_E3_1.json
 python3 scripts/build_e3_exam.py
 node scripts/print_pdf.cjs exams/w4ss-e3-test-2.html exams/W4ss_Academy_Physics_E3_Test_2.pdf
 ```
@@ -246,12 +246,20 @@ Les exports `questions_E3_2024.json` et `questions_E1_2024.json` viennent des su
 - les solutions des 15 parties de Paper 2 sont rédigées par W4ss Academy, avec les calculs de vérification en tête du fichier ; elles sont signalées comme non officielles sur la page ;
 - un contexte ou une figure déjà donnés dans une partie précédente ne sont pas répétés.
 
-Relancer l'import 2024 après `import_e3.py`, car celui-ci réécrit `data/e3.js` :
+Les deux imports se complètent dans le même fichier : `import_index.py` garde les questions 2024 déjà présentes, et `import_2024.py` garde les questions de l'index.
+
+## E.1 Structure of the atom : export de l'index
+
+L'export `questions_E1.json` liste 32 entrées de E.1 (28 QCM et 4 parties de Paper 2). Il est importé par le même script, avec le contenu de `scripts/e1_content.py` :
+
+- **QCM.** 23 QCM sont retrouvés dans `data/paper1a.js`, et les 10 QCM sans figure ont une méthode en français. Les 5 autres QCM de l'export sont tronqués ou ont besoin de leur figure : ils sont écartés.
+- **Paper 2.** 20N.2.HL.TZ0.10 (diffraction d'électrons, rayon du noyau) et 19M.2.HL.TZ2.11 sont données en entier, avec leur markscheme. 23M.2.HL.TZ1.8 (b)(i) et (b)(ii) (distance minimale d'approche d'une particule α sur le plomb) manquent dans les données : l'énoncé vient de l'export, avec la notation corrigée, et la solution est rédigée par W4ss Academy.
 
 ```bash
-python3 -I scripts/import_e3.py questions_E3_1.json
-python3 -I scripts/import_2024.py questions_E3_2024.json
+python3 -I scripts/import_index.py questions_E1.json
 python3 -I scripts/import_2024.py questions_E1_2024.json
+python3 -I scripts/import_index.py questions_E3_1.json
+python3 -I scripts/import_2024.py questions_E3_2024.json
 ```
 
 ## Après chaque modification

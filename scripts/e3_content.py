@@ -4,7 +4,7 @@ L'export E.3 (questions_E3_1.json) ne donne ni les réponses des QCM, ni les mar
 des questions Paper 2 récentes (données, équations). Ce fichier complète :
 
 - METHODS : réponse et méthode (en français) des QCM sans figure ; la réponse doit être celle de
-  data/paper1a.js (vérifié par import_e3.py).
+  data/paper1a.js (vérifié par import_index.py).
 - EXTRA_QCM : deux QCM complets de l'export absents de data/paper1a.js (le numéro y désigne une autre
   question) ; réponse calculée par W4ss Academy :
       19N.1A.SL.TZ0.19  X(A, Z) ; route 1 : α -> P(A-4, Z-2), β- -> Q(A-4, Z-1) ;
@@ -187,3 +187,6 @@ FULL = ["19N.2.SL.TZ0.7", "19M.2.HL.TZ2.11", "EXE.2.SL.TZ0.19", "22N.2.HL.TZ0.6"
 
 SUBTOPICS = {"structure": "Noyau et isotopes", "modes": "Modes de désintégration", "demi_vie": "Demi-vie",
              "activite": "Activité", "energie": "Énergie de liaison", "applications": "Fission et réacteurs"}
+
+# Parties absentes des données mais complètes dans l'export : solution rédigée par W4ss Academy
+EXTRA_P2 = {}

@@ -6,7 +6,7 @@ Usage :
     node scripts/print_pdf.cjs exams/w4ss-e3-test-2.html exams/W4ss_Academy_Physics_E3_Test_2.pdf
 
 Même format que les sujets B.4 (build_b4_exam.py) : 20 points par sujet. Les questions viennent de
-data/e3.js (import_e3.py) ; seuls des QCM sans figure, avec une méthode rédigée (e3_content.py), et des
+data/e3.js (import_index.py) ; seuls des QCM sans figure, avec une méthode rédigée (e3_content.py), et des
 questions Paper 2 complètes (introduction de la source ou rédigée dans e3_content.py) sont utilisés.
 Aucun QCM ni aucune partie ne sert dans deux sujets.
 """
