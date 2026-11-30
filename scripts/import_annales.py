@@ -28,6 +28,10 @@ NOTE = ('<p class="w4ss-note">Worked solution by W4ss Academy: the official mark
         'in the source.</p>')
 
 
+PAGES_NOTE = ('<p class="w4ss-note">Original pages of the question, with every part and its answer boxes. Each part '
+              'is listed below with its chapter and a worked solution by W4ss Academy.</p>')
+
+
 def ol(steps):
     return "<ol>" + "".join(f"<li>{s}</li>" for s in steps) + "</ol>"
 
@@ -43,6 +47,28 @@ def qcm_html(q, C):
         assert imgs, f"{q['id']} : pas d'image"
         return "".join(imgs)
     return q["question_html"]
+
+
+def complete_question(q, code, C):
+    """Question Paper 2 donnée en entier (export mis à jour) : pages originales en tête, puis chaque partie avec
+    sa consigne (STATEMENTS), son chapitre et la solution W4ss. Toutes les parties sont gardées, même celles
+    d'un autre chapitre ; seules celles du chapitre de la page comptent comme parties du sous-thème."""
+    session, _, level, tz, num = q["id"].split(".")
+    pages = "".join(f'<img src="{i["src"]}" alt="{i.get("alt", "")}" class="original-page">' for i in q["images"])
+    parts, hits = [], []
+    for sp in q["subparts"]:
+        pid = q["id"] + sp["question_number"][len(num):]                 # « 6(a)(i) » -> « 24N.2.HL.TZ0.6(a)(i) »
+        k = norm(sp["question_number"][len(num):])
+        other = sp["topic_label"].split(" — ")[0]
+        if sp["in_current_topic"]:
+            hits.append(k)
+        parts.append(OrderedDict(
+            label=display(k), key=k, subtopics=[code] if sp["in_current_topic"] else [other], pre="",
+            q=f"<p>{C.STATEMENTS[pid]}</p>" + marks_div(sp["marks"]), ms=NOTE + C.SOLUTIONS[pid], er=""))
+    parts[0]["pre"] = PAGES_NOTE + f'<div class="original-pages">{pages}</div>'
+    assert sum(sp["marks"] for sp in q["subparts"]) == q["marks"], q["id"]
+    return OrderedDict(id=q["id"], session=session, level=level, tz=tz, num=num, hits=hits, marks=q["marks"],
+                       parts=parts, aliases=[], complete=True)
 
 
 def marks_div(n):
@@ -81,10 +107,12 @@ def main(path):
 
     # ---------- Paper 2 : parties regroupées par question ----------
     groups = OrderedDict()
-    for q in (x for x in export["questions"] if x["type"] != "qcm"):
+    p2 = []
+    for q in (x for x in export["questions"] if x["type"] != "qcm" and x.get("subparts")):
+        p2.append(complete_question(q, code, C))
+    for q in (x for x in export["questions"] if x["type"] != "qcm" and not x.get("subparts")):
         parent, label = re.match(r"(\w+\.2\.\w+\.TZ\d\.\d+)(.*)$", q["id"]).groups()
         groups.setdefault(parent, []).append((norm(label), q))
-    p2 = []
     for parent, items in groups.items():
         session, _, level, tz, num = parent.split(".")
         items.sort(key=lambda kv: sort_key(kv[0]))
@@ -111,7 +139,8 @@ def main(path):
         p2.append(OrderedDict(id=parent, session=session, level=level, tz=tz, num=num,
                               hits=[p["key"] for p in parts], marks=sum(q["marks"] for _, q in items), parts=parts,
                               aliases=[], complete=True))
-    missing = [q["id"] for q in export["questions"] if q["id"] not in C.METHODS and q["id"] not in C.SOLUTIONS]
+    missing = [q["id"] for q in export["questions"] if q["id"] not in C.METHODS and q["id"] not in C.SOLUTIONS
+               and not q.get("subparts")]
     assert not missing, f"sans méthode ni solution : {missing}"
 
     # annales en tête, de la plus récente à la plus ancienne, puis les questions de l'export de l'index

@@ -1,7 +1,9 @@
 """Sujets HL 2024 (24M TZ1, 24M TZ2, 24N) : méthodes des QCM et solutions des parties Paper 2.
 
-Les exports « questions_E3_2024.json » et « questions_E1_2024.json » donnent l'énoncé complet (figures
-comprises) et la réponse officielle des QCM, mais pas le corrigé des questions Paper 2. Les solutions
+Les exports « questions_E3_2024.json » et « questions_E1_2024.json » donnent la réponse officielle des QCM, mais
+pas le corrigé des questions Paper 2. Leur version mise à jour donne chaque question Paper 2 en entier (pages
+originales et toutes les sous-parties, avec leur chapitre) : toutes les parties sont affichées, y compris celles
+d'un autre chapitre ; leur consigne est dans STATEMENTS. Les solutions
 ci-dessous sont rédigées par W4ss Academy et affichées comme telles (ce n'est pas le markscheme officiel).
 
 Vérifications :
@@ -11,6 +13,9 @@ Vérifications :
     24N.2.HL.TZ0.6(c)      graphe : A0 = 9.0 × 10⁷ Bq, A = 4.5 × 10⁷ Bq vers t = 5.2 jours ;
                            (1/2)^(25/5.2) = 0.036 (0.031 à 0.038 pour T entre 5.0 et 5.3 jours)
     24M.2.HL.TZ1.6(b)      A0/8 : 3 demi-vies en 37.0 ans -> 12.3 ans
+    24M.2.HL.TZ1.6(d)(ii)  17.6 MeV = 2.82e-12 J pour 5 u = 8.3e-27 kg -> 3.4e14 J kg⁻¹
+    24N.2.HL.TZ0.6(b)(iii) 54 protons (uud) et 77 neutrons (udd) : 2 × 54 + 77 = 185 quarks u
+    24M.2.HL.TZ2.10(c)     Δp = h / (4π Δx) = 6.63e-34 / (4π × 3e-15) = 1.76e-20 ; E = Δp² / 2m = 9.2e-14 J = 0.58 MeV
 """
 
 METHODS = {
@@ -119,6 +124,72 @@ SOLUTIONS = {
         "given distance «|ψ|<sup>2</sup>» ✓",
         "<em>OR</em> similarity: the most probable distance in the ground state equals the Bohr radius / both models "
         "give discrete energy levels"),
+    # ---------- parties d'un autre chapitre (questions données en entier) ----------
+    "24N.2.HL.TZ0.6(b)(iii)": ms(
+        "<sup>131</sup><sub>54</sub>Xe has 54 protons «uud» and 131 − 54 = 77 neutrons «udd» ✓",
+        "number of up quarks = 2 × 54 + 77 = 185 ✓"),
+    "24M.2.HL.TZ1.6(c)": ms("X is helium-4 / <sup>4</sup><sub>2</sub>He / an alpha particle ✓"),
+    "24M.2.HL.TZ1.6(d)(ii)": ms(
+        "mass of fuel per reaction = 5 u = 5 × 1.66 × 10<sup>−27</sup> = 8.3 × 10<sup>−27</sup> «kg» "
+        "<em>AND</em> 17.6 MeV = 2.8 × 10<sup>−12</sup> «J» ✓",
+        "energy per kg = 2.8 × 10<sup>−12</sup> / 8.3 × 10<sup>−27</sup> ≈ 3.4 × 10<sup>14</sup> «J» ✓"),
+    "24M.2.HL.TZ1.6(d)(iii)": ms(
+        "fusion releases about 10<sup>7</sup> times more energy per kg, so a much smaller mass of fuel is needed "
+        "«for the same energy» ✓"),
+    "24M.2.HL.TZ2.6(a)(i)": ms("a particle that has no internal structure / is not made of smaller particles ✓"),
+    "24M.2.HL.TZ2.6(a)(ii)": ms("strong, weak, electromagnetic and gravitational ✓"),
+    "24M.2.HL.TZ2.6(a)(iii)": ms(
+        "weak interaction ✓",
+        "a strange quark changes into an up quark / quark flavour «strangeness» is not conserved, which only the weak "
+        "interaction allows ✓"),
+    "24M.2.HL.TZ2.10(c)": ms(
+        "Δx ≈ 3 × 10<sup>−15</sup> m so Δp ≥ h / (4πΔx) = 6.63 × 10<sup>−34</sup> / (4π × 3 × 10<sup>−15</sup>) "
+        "= 1.8 × 10<sup>−20</sup> «kg m s<sup>−1</sup>» ✓",
+        "E<sub>k</sub> = Δp<sup>2</sup> / 2m = (1.8 × 10<sup>−20</sup>)<sup>2</sup> / (2 × 1.675 × 10<sup>−27</sup>) "
+        "≈ 9 × 10<sup>−14</sup> «J» ≈ 0.6 «MeV» ✓",
+        "<em>Allow Δx = 6 × 10<sup>−15</sup> m «diameter»: about 0.14 MeV.</em>"),
+}
+
+# Consigne de chaque partie des questions données en entier (le contexte et les figures sont sur les pages
+# originales, affichées au-dessus des parties)
+STATEMENTS = {
+    "24N.2.HL.TZ0.6(a)(i)": "Outline what is meant by binding energy.",
+    "24N.2.HL.TZ0.6(a)(ii)": "Calculate, in GeV c<sup>−2</sup>, the mass of a nucleus of <sup>131</sup><sub>54</sub>Xe.",
+    "24N.2.HL.TZ0.6(b)(i)": "Outline what is meant by isotopes.",
+    "24N.2.HL.TZ0.6(b)(ii)": "<sup>133</sup><sub>54</sub>Xe is radioactive. Suggest how the binding energy per nucleon for "
+                             "<sup>131</sup><sub>54</sub>Xe compares with that of <sup>133</sup><sub>54</sub>Xe.",
+    "24N.2.HL.TZ0.6(b)(iii)": "Determine the number of up quarks (u quarks) in the nucleus of <sup>131</sup><sub>54</sub>Xe.",
+    "24N.2.HL.TZ0.6(c)(i)": "Estimate the half-life of <sup>133</sup><sub>54</sub>Xe.",
+    "24N.2.HL.TZ0.6(c)(ii)": "Calculate the activity of the sample after 25 days as a fraction of the initial activity.",
+    "24M.2.HL.TZ1.6(a)": "State what is meant by the half-life of a radioactive nuclide.",
+    "24M.2.HL.TZ1.6(b)": "Calculate the half-life of tritium.",
+    "24M.2.HL.TZ1.6(c)": "Identify nuclide X.",
+    "24M.2.HL.TZ1.6(d)(i)": "Show that the energy released in this reaction is about 18 MeV.",
+    "24M.2.HL.TZ1.6(d)(ii)": "Hence, estimate the energy, in J, released as a result of fusion of 1 kg of nuclear fuel "
+                             "according to this reaction.",
+    "24M.2.HL.TZ1.6(d)(iii)": "The specific energy of typical fossil fuels is about 10<sup>7</sup> J kg<sup>−1</sup>. "
+                              "Outline, with reference to your answer in (d)(ii), the advantage of nuclear fusion over "
+                              "fossil fuels as a source of energy.",
+    "24M.2.HL.TZ2.6(a)(i)": "State what is meant by an elementary particle.",
+    "24M.2.HL.TZ2.6(a)(ii)": "List the fundamental forces that act on quarks.",
+    "24M.2.HL.TZ2.6(a)(iii)": "The lambda baryon (Λ<sup>0</sup>) has quark content uds. It decays according to the reaction "
+                              "Λ<sup>0</sup> → p + π<sup>−</sup>. The quark content of the pion is ūd. State and explain "
+                              "which fundamental interaction is responsible for this decay.",
+    "24M.2.HL.TZ2.6(b)(i)": "By reference to the concept of binding energy, explain why the combined mass of the nucleons "
+                            "of a nucleus is greater than the mass of the nucleus.",
+    "24M.2.HL.TZ2.6(b)(ii)": "Determine the energy released in the decay <sup>228</sup><sub>90</sub>Th → "
+                             "<sup>224</sup><sub>88</sub>Ra + <sup>4</sup><sub>2</sub>He.",
+    "24M.2.HL.TZ2.6(b)(iii)": "It is observed that, sometimes, the alpha decay of thorium is accompanied by gamma ray "
+                              "emission. Suggest an explanation for this observation.",
+    "24M.2.HL.TZ2.10(a)(i)": "In the Bohr model for the hydrogen atom orbital angular momentum is quantized "
+                             "(mvr = nh/2π). Outline the effect this has on the electron energy.",
+    "24M.2.HL.TZ2.10(a)(ii)": "For the hydrogen atom, the orbit radius of the electron in the n = 2 state is four times "
+                              "larger than the orbit radius in the n = 1 state. Determine the ratio v<sub>2</sub>/v<sub>1</sub> "
+                              "of the electron speed in the n = 2 state to the speed in the n = 1 state.",
+    "24M.2.HL.TZ2.10(b)": "Compare and contrast the Bohr prediction for the radius of an electron orbit in hydrogen to "
+                          "that of the description of the electron in terms of a wave function.",
+    "24M.2.HL.TZ2.10(c)": "Determine, using the uncertainty principle, the minimum kinetic energy of a neutron inside a "
+                          "nucleus of radius 3 × 10<sup>−15</sup> m.",
 }
 
 TAGS = {"stability": "Isotopes et stabilité", "binding": "Énergie de liaison", "modes": "Modes de désintégration",
