@@ -136,8 +136,8 @@ Le script produit `data/paper1a.js` et `data/paper2.js`. Seules les questions de
 | B.1 Thermal energy transfers | `b1-paper1a.html` (37 QCM vérifiés sur 44 listés) | `b1-paper2.html` (20 questions) |
 | B.3 Gas laws | `b3-paper1a.html` (32 QCM) | `b3-paper2.html` (10 questions) |
 | B.4 Thermodynamics | `b4-paper1a.html` (10 QCM, avec méthodes) | `b4-paper2.html` (10 questions) |
-| E.1 Structure of the atom | `e1-paper1a.html` (28 QCM, dont 5 de 2024 ; 15 avec méthodes) | `e1-paper2.html` (4 questions, dont 1 de 2024) |
-| E.3 Radioactive decay | `e3-paper1a.html` (48 QCM, dont 8 de 2024 ; 37 avec méthodes) | `e3-paper2.html` (17 questions, dont 3 de 2024) |
+| E.1 Structure of the atom | `e1-paper1a.html` (38 QCM, dont 10 de 2025 et 5 de 2024 ; 25 avec méthodes) | `e1-paper2.html` (11 questions, dont 7 de 2025 et 1 de 2024) |
+| E.3 Radioactive decay | `e3-paper1a.html` (57 QCM, dont 9 de 2025 et 8 de 2024 ; 46 avec méthodes) | `e3-paper2.html` (23 questions, dont 6 de 2025 et 3 de 2024) |
 
 Dans les pages Paper 2, chaque question est complète, avec toutes ses parties. Les parties du sous-thème sont mises en évidence et chaque partie a son propre markscheme.
 
@@ -238,15 +238,20 @@ python3 scripts/build_e3_exam.py
 node scripts/print_pdf.cjs exams/w4ss-e3-test-2.html exams/W4ss_Academy_Physics_E3_Test_2.pdf
 ```
 
-## Sujets HL 2024 (E.1 et E.3)
+## Sujets HL 2024 et 2025 (E.1 et E.3)
 
-Les exports `questions_E3_2024.json` et `questions_E1_2024.json` viennent des sujets HL de mai 2024 (TZ1, TZ2) et de novembre 2024. Ils donnent l'énoncé complet, avec les figures en PNG, et la réponse officielle des QCM, mais pas le corrigé du Paper 2. `scripts/import_2024.py` ajoute ces questions à `data/e3.js` et crée `data/e1.js` :
+Les exports `questions_E3_2024.json` et `questions_E1_2024.json` viennent des sujets HL de mai 2024 (TZ1, TZ2) et de novembre 2024. Ils donnent l'énoncé complet, avec les figures en PNG, et la réponse officielle des QCM, mais pas le corrigé du Paper 2. `scripts/import_annales.py` ajoute ces questions à `data/e3.js` et `data/e1.js`, avec le contenu de `scripts/content_2024.py` :
 
 - les méthodes des 13 QCM sont rédigées dans `scripts/content_2024.py`, et leur réponse est vérifiée avec la réponse officielle ;
 - les solutions des 15 parties de Paper 2 sont rédigées par W4ss Academy, avec les calculs de vérification en tête du fichier ; elles sont signalées comme non officielles sur la page ;
 - un contexte ou une figure déjà donnés dans une partie précédente ne sont pas répétés.
 
-Les deux imports se complètent dans le même fichier : `import_index.py` garde les questions 2024 déjà présentes, et `import_2024.py` garde les questions de l'index.
+Les exports `questions_E3_2025.json` et `questions_E1_2025.json` viennent des sujets HL de mai 2025 (TZ1, TZ2, TZ3) et de novembre 2025 (TZ1, TZ3), les premiers du nouveau programme. Ils sont importés par le même script, avec le contenu de `scripts/content_2025.py` :
+
+- 19 QCM avec leur réponse officielle et une méthode en français. Le texte des QCM vient de la couche texte du PDF, avec les fractions et les notations isotopiques à plat : chaque QCM est donc affiché par l'image de l'original (`QCM_IMAGE_ONLY`) ;
+- 32 parties de Paper 2, avec des solutions rédigées par W4ss Academy, signalées comme non officielles (calculs de vérification en tête du fichier).
+
+Les imports se complètent dans le même fichier, dans n'importe quel ordre : `import_index.py` garde les questions des annales, et `import_annales.py` ne remplace que les questions de l'année importée. Les annales passent en tête, de la plus récente à la plus ancienne.
 
 ## E.1 Structure of the atom : export de l'index
 
@@ -257,9 +262,11 @@ L'export `questions_E1.json` liste 32 entrées de E.1 (28 QCM et 4 parties de Pa
 
 ```bash
 python3 -I scripts/import_index.py questions_E1.json
-python3 -I scripts/import_2024.py questions_E1_2024.json
+python3 -I scripts/import_annales.py questions_E1_2024.json
+python3 -I scripts/import_annales.py questions_E1_2025.json
 python3 -I scripts/import_index.py questions_E3_1.json
-python3 -I scripts/import_2024.py questions_E3_2024.json
+python3 -I scripts/import_annales.py questions_E3_2024.json
+python3 -I scripts/import_annales.py questions_E3_2025.json
 ```
 
 ## Après chaque modification

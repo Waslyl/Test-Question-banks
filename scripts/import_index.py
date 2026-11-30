@@ -18,7 +18,7 @@ de l'export y est retrouvé.
   en entier ; les autres ne montrent que leurs parties E.3, avec un avertissement. Quand data/paper2.js
   mélange les markschemes de plusieurs parties, MS_BLOCKS indique le bon bloc. Une partie absente des
   données, mais complète dans l'export, prend sa solution dans EXTRA_P2 (rédigée par W4ss Academy).
-- Les questions des sujets 2024 déjà ajoutées par import_2024.py sont gardées.
+- Les questions des annales (2024, 2025…) déjà ajoutées par import_annales.py sont gardées.
 """
 import importlib
 import json
@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_data import compact  # noqa: E402
 from build_exam import load_js  # noqa: E402
 from build_subtopic import display, norm, sort_key  # noqa: E402
+from import_annales import is_annales  # noqa: E402
 from import_b4 import MISSING, STEM_NOTE, chunk, marks_of, pieces, strip_label, text  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -160,13 +161,13 @@ def main(path):
 
     target = os.path.join(ROOT, "data", slug + ".js")
     sub = OrderedDict(code=code, title=title, source=os.path.basename(path), p1a=p1a, p2=out)
-    if os.path.exists(target):                     # questions 2024 de import_2024.py : gardées, en tête
+    if os.path.exists(target):                     # questions des annales (import_annales.py) : gardées, en tête
         old = load_js(target)
-        recent = ("24M", "24N")
-        sub["p1a"] = [q for q in old["p1a"] if q["session"] in recent] + p1a
-        sub["p2"] = [q for q in old["p2"] if q["session"] in recent] + out
-        if "source_2024" in old:
-            sub["source_2024"] = old["source_2024"]
+        sub["p1a"] = [q for q in old["p1a"] if is_annales(q)] + p1a
+        sub["p2"] = [q for q in old["p2"] if is_annales(q)] + out
+        for key in ("source_2024", "sources_annales"):
+            if key in old:
+                sub[key] = old[key]
     with open(target, "w", encoding="utf-8") as f:
         f.write("window.QB_SUB = ")
         json.dump(sub, f, ensure_ascii=False, separators=(",", ":"))
