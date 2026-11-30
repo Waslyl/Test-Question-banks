@@ -93,10 +93,15 @@ def main(path):
             h = q["question_html"]
             # contexte et figure déjà donnés dans une partie précédente : on ne les répète pas
             first = re.match(r"\s*(<p>.*?</p>)", h, re.S)
+            ctx = re.match(r"\s*<p>(.*?)<br>\s*<br>", h, re.S)          # 2025 et après : « contexte<br><br>question »
             if first and first.group(1) in seen_p and h.count("<p>") > 1:
                 h = h[first.end():]
             elif first:
                 seen_p.add(first.group(1))
+            if ctx and ctx.group(1) in seen_p:
+                h = "<p>" + h[ctx.end():]
+            elif ctx:
+                seen_p.add(ctx.group(1))
             for img in re.findall(r'<img src="[^"]+"[^>]*>', h):
                 if img in seen_img:
                     h = h.replace(img, "")
