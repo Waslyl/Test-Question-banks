@@ -136,6 +136,7 @@ Le script produit `data/paper1a.js` et `data/paper2.js`. Seules les questions de
 | B.1 Thermal energy transfers | `b1-paper1a.html` (37 QCM vérifiés sur 44 listés) | `b1-paper2.html` (20 questions) |
 | B.3 Gas laws | `b3-paper1a.html` (32 QCM) | `b3-paper2.html` (10 questions) |
 | B.4 Thermodynamics | `b4-paper1a.html` (10 QCM, avec méthodes) | `b4-paper2.html` (10 questions) |
+| E.3 Radioactive decay | `e3-paper1a.html` (40 QCM, 29 avec méthodes) | `e3-paper2.html` (14 questions) |
 
 Dans les pages Paper 2, chaque question est complète, avec toutes ses parties. Les parties du sous-thème sont mises en évidence et chaque partie a son propre markscheme.
 
@@ -212,6 +213,28 @@ Trois sujets de 30 minutes (Paper 1A + Paper 2, 20 points), sans QCM ni partie e
 python3 scripts/import_b4.py IB_Physics_B4_Thermodynamics_questions.json
 python3 scripts/build_b4_exam.py
 node scripts/print_pdf.cjs exams/w4ss-b4-test-2.html exams/W4ss_Academy_Physics_B4_Test_2.pdf
+```
+
+## E.3 Radioactive decay : pages et sujets W4ss
+
+L'export `questions_E3_1.json` liste les 86 entrées de E.3 (46 QCM et 40 parties de Paper 2), sans réponse ni markscheme. `scripts/import_e3.py` produit `data/e3.js` sur le même principe que B.4 :
+
+- **QCM.** 38 QCM sont retrouvés dans `data/paper1a.js`. Deux QCM complets de l'export, absents des données, ont une réponse calculée par W4ss Academy (19N.1A.SL.TZ0.19 et 20N.1A.SL.TZ0.24). Six QCM incomplets dans l'export sont écartés : leurs propositions ou leur figure manquent. Les 29 QCM sans figure ont une méthode en français (`scripts/e3_content.py`).
+- **Paper 2.** Les parties sont retrouvées par leur texte, car les libellés de `data/paper2.js` sont souvent faux (« i » pour « b(i) »). Quand plusieurs corrigés sont mélangés dans un même champ, `MS_BLOCKS` choisit le bon. Les corrigés répétés deux fois sont dédoublonnés.
+- **Questions complètes.** Six questions sont données en entier. Les introductions de 22N.2.HL/SL.TZ0.6 (polonium 210) et EXE.2.SL.TZ0.18 (fission de l'uranium 235) sont rédigées à partir des données du markscheme. Les huit autres questions n'affichent que leurs parties E.3, avec un avertissement.
+
+Trois sujets de 30 minutes (Paper 1A + Paper 2, 20 points), avec seulement des QCM sans figure, et sans QCM ni partie en commun :
+
+| Sujet | Référence | Paper 1A | Paper 2 | Fichiers (`exams/`) |
+|---|---|---|---|---|
+| 1 | W4SS–PHY–E3–01 | 6 QCM | 19N.2.SL.TZ0.7 (désintégration α de l'uranium 238), EXE.2.SL.TZ0.19 (fission) | `W4ss_Academy_Physics_E3_Test.pdf` + `_Markscheme` |
+| 2 | W4SS–PHY–E3–02 | 7 QCM | 22N.2.HL.TZ0.6 (polonium 210) | `..._E3_Test_2.pdf` + `_Markscheme_2` |
+| 3 | W4SS–PHY–E3–03 | 8 QCM | 19M.2.HL.TZ2.11 (c) (cuivre 64), EXE.2.SL.TZ0.18 (centrale nucléaire) | `..._E3_Test_3.pdf` + `_Markscheme_3` |
+
+```bash
+python3 -I scripts/import_e3.py questions_E3_1.json
+python3 scripts/build_e3_exam.py
+node scripts/print_pdf.cjs exams/w4ss-e3-test-2.html exams/W4ss_Academy_Physics_E3_Test_2.pdf
 ```
 
 ## Après chaque modification
