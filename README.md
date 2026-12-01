@@ -303,6 +303,23 @@ for n in $(seq 1 11); do
 done
 ```
 
+## Paper 2 de 30 minutes sur E.1 et E.3 (questions d'avant 2024)
+
+`scripts/build_index_exam.py` fait 3 Paper 2 de 30 minutes avec les questions complètes d'avant 2024 des pages E.1 et E.3, y compris celles déjà utilisées dans les sujets E.3. Ce sont les questions de la liste `FULL` d'`import_index.py`, avec leur markscheme officiel. 22N.2.SL.TZ0.6 n'est pas reprise, car elle reprend 22N.2.HL.TZ0.6 sauf pour (b)(iii).
+
+| Sujet | Questions | Points |
+|---|---|---|
+| 1 | 22N.2.HL.TZ0.6 (polonium 210, introduction W4ss), EXE.2.SL.TZ0.19 (fission) | 20 |
+| 2 | 19M.2.HL.TZ2.11 (rayon du carbone 12, cuivre 64), 19N.2.SL.TZ0.7 (uranium 238) | 17 |
+| 3 | 20N.2.HL.TZ0.10 (diffraction d'électrons), EXE.2.SL.TZ0.18 (centrale nucléaire, introduction W4ss) | 17 |
+
+Fichiers : `exams/W4ss_Academy_Physics_E1_E3_QB_Paper2_N.pdf` et `_Markscheme.pdf`.
+
+```bash
+python3 scripts/build_index_exam.py
+node scripts/print_pdf.cjs exams/w4ss-e1e3-qb-1.html exams/W4ss_Academy_Physics_E1_E3_QB_Paper2_1.pdf
+```
+
 ## Après chaque modification
 
 Lance `python3 scripts/stamp_versions.py`. Ce script ajoute à chaque fichier JS/CSS un numéro de version (`?v=...`) pour que les navigateurs rechargent les fichiers modifiés. Sans lui, un navigateur peut mélanger un ancien fichier en cache avec un nouveau, et la page ne s'affiche plus (par exemple, les QCM ne se chargent pas).
