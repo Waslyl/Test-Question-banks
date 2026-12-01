@@ -275,6 +275,34 @@ python3 -I scripts/import_annales.py questions_E3_2025.json
 python3 -I scripts/import_annales.py questions_E3_2026.json
 ```
 
+## Paper 2 de 30 minutes sur E.1 et E.3 (sujets 2024 à 2026)
+
+`scripts/build_annales_exam.py` fait 11 Paper 2 de 30 minutes avec les 19 questions Paper 2 des sujets HL 2024, 2025 et 2026 des pages E.1 et E.3, chacune utilisée une seule fois. Le sujet reprend les pages originales de chaque question, avec l'énoncé, les figures et les cadres de réponse, après une couverture W4ss. Une étiquette en bas de chaque page donne le numéro de la question dans le sujet et sa référence. Le corrigé donne la solution W4ss de chaque partie.
+
+| Sujet | Questions | Points |
+|---|---|---|
+| 1 | 25M.2.HL.TZ3.5 (radium, Geiger–Marsden), 24M.2.HL.TZ2.10 (Bohr) | 21 |
+| 2 | 25N.2.HL.TZ1.6 (potassium 40), 26M.2.HL.TZ3.7 (distance minimale d'approche) | 21 |
+| 3 | 24N.2.HL.TZ0.6 (xénon), 24M.2.HL.TZ1.6 (tritium, fusion) | 21 |
+| 4 | 25M.2.HL.TZ3.4 (son, effet Doppler), 24M.2.HL.TZ2.6 (particules, thorium) | 21 |
+| 5 | 25M.2.HL.TZ1.3 (Rutherford, or 198), 26M.2.HL.TZ2.6 (proton dans un champ, isotopes), 26M.2.HL.TZ1.3 (spectre d'absorption) | 21 |
+| 6 | 26M.2.HL.TZ2.7 (datation au rubidium), 25N.2.HL.TZ3.4 (bismuth 204), 25N.2.HL.TZ3.1 (niveaux de l'hydrogène) | 22 |
+| 7 | 25M.2.HL.TZ1.8 (effet de serre, Soleil, Antares) | 20 |
+| 8 | 25M.2.HL.TZ2.7 (le Soleil sur la séquence principale) | 20 |
+| 9 | 25N.2.HL.TZ1.7 (Star A) | 20 |
+| 10 | 26M.2.HL.TZ1.9 (géante rouge, béryllium 8, étoile à neutrons) | 20 |
+| 11 | 26M.2.HL.TZ3.9 (vitesse de libération, λ Cephei) | 20 |
+
+Les sujets 7 à 11 sont des questions de 20 points surtout sur E.5 (étoiles), avec une ou deux parties E.1 ou E.3. Fichiers : `exams/W4ss_Academy_Physics_E1_E3_Paper2_N.pdf` et `_Markscheme.pdf`.
+
+```bash
+python3 scripts/build_annales_exam.py
+for n in $(seq 1 11); do
+  node scripts/print_pdf.cjs exams/w4ss-e1e3-p2-$n.html exams/W4ss_Academy_Physics_E1_E3_Paper2_$n.pdf
+  node scripts/print_pdf.cjs exams/w4ss-e1e3-p2-$n-markscheme.html exams/W4ss_Academy_Physics_E1_E3_Paper2_${n}_Markscheme.pdf
+done
+```
+
 ## Après chaque modification
 
 Lance `python3 scripts/stamp_versions.py`. Ce script ajoute à chaque fichier JS/CSS un numéro de version (`?v=...`) pour que les navigateurs rechargent les fichiers modifiés. Sans lui, un navigateur peut mélanger un ancien fichier en cache avec un nouveau, et la page ne s'affiche plus (par exemple, les QCM ne se chargent pas).
